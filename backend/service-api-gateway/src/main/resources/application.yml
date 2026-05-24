@@ -1,0 +1,85 @@
+server:
+  port: 8282
+
+spring:
+  application:
+    name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/fitnet
+          jwk-set-uri: http://localhost:8080/realms/fitnet/protocol/openid-connect/certs
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials Access-Control-Allow-Headers Access-Control-Allow-Methods, RETAIN_FIRST
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns:
+              - "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        - id: user-profile-service
+          uri: lb://user-profile-service
+          predicates:
+            - Path=/api/me,/api/me/**
+        - id: social-feed-service
+          uri: lb://social-feed-service
+          predicates:
+            - Path=/api/posts,/api/posts/**
+        - id: workout-service
+          uri: lb://workout-service
+          predicates:
+            - Path=/api/admin/exercises,/api/admin/exercises/**
+        - id: gym-location-service
+          uri: lb://gym-location-service
+          predicates:
+            - Path=/api/gyms,/api/gyms/**
+        - id: chat-service
+          uri: lb://chat-service
+          predicates:
+            - Path=/api/chat,/api/chat/**
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications,/api/notifications/**
+        - id: media-service
+          uri: lb://media-service
+          predicates:
+            - Path=/api/media,/api/media/**
+        - id: admin-service-leaderboards
+          uri: lb://admin-service
+          predicates:
+            - Path=/api/admin/leaderboards,/api/admin/leaderboards/**
+        - id: admin-service-roles
+          uri: lb://admin-service
+          predicates:
+            - Path=/api/admin/roles,/api/admin/roles/**
+        - id: admin-service-users
+          uri: lb://admin-service
+          predicates:
+            - Path=/api/admin/users,/api/admin/users/**
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.gateway: DEBUG

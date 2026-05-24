@@ -1,0 +1,30 @@
+{
+  "realm": "fitnet",
+  "enabled": true,
+  "displayName": "FitNet",
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "roles": {
+    "realm": [
+      { "name": "admin", "description": "Administrator" },
+      { "name": "staff", "description": "Teacher / staff" },
+      { "name": "user", "description": "Student / user" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "backend",
+      "name": "FitNet Backend",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "SreADsaje1c1IGHtr4sBQ6ZNzImCfhmG",
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "serviceAccountsEnabled": true,
+      "protocol": "openid-connect",
+      "fullScopeAllowed": true
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+# =============================================================================
+# FitNet — chỉ đẩy CODE lên Git. Phần còn lại giữ trên máy (local).
+# =============================================================================
+
+# --- CV & tài liệu cá nhân (LOCAL ONLY) ---
+*.pdf
+CV*.md
+CV-revised.md
+*Tuyen*CV*
+resume/
+cv/
+
+# --- Secrets / env (LOCAL ONLY) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# --- Java / Spring Boot ---
+**/target/
+**/.classpath
+**/.project
+**/.settings/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# --- IDE ---
+**/.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# --- Maven wrapper cache (optional) ---
+**/.mvn/wrapper/maven-wrapper.jar
+
+# --- Flutter / Dart ---
+frontend/.dart_tool/
+frontend/.packages
+frontend/.pub-cache/
+frontend/.pub/
+frontend/build/
+frontend/**/ephemeral/
+frontend/**/*.g.dart
+frontend/**/generated_plugin_registrant.dart
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+
+# --- Runtime / uploads (LOCAL ONLY) ---
+**/var/
+**/media-storage/
+**/uploads/
+*.log
+logs/
+
+# --- OS ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+
+# --- Docker local data (volumes are not in repo anyway) ---
+docker-data/
+
+# --- Cursor / editor local ---
+.cursor/
+*.cursor-workspace

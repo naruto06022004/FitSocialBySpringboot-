@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: admin-service
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_ADMIN_DATABASE:fitnet_admin}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8&serverTimezone=UTC}
+    username: ${MYSQL_USER:root}
+    password: 123456789
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    properties.hibernate.dialect: org.hibernate.dialect.MySQLDialect
+  security.oauth2.resourceserver.jwt:
+    issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8080/realms/fitnet}
+    jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8080/realms/fitnet/protocol/openid-connect/certs}
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    admin:
+      fail-fast: false
+    consumer:
+      group-id: ${KAFKA_GROUP_ADMIN:admin-service}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      missing-topics-fatal: false
+      ack-mode: manual
+      auto-startup: ${KAFKA_ENABLED:false}
+
+server.port: 8089
+
+eureka.client.service-url.defaultZone: http://localhost:8761/eureka/
+eureka.instance.prefer-ip-address: true
+
+management.endpoints.web.exposure.include: health,info
+
+logging:
+  level:
+    org.apache.kafka.clients.NetworkClient: ERROR
+    org.apache.kafka.clients.consumer.internals: ERROR
+    org.apache.kafka.clients.producer.internals: ERROR
+
+app:
+  user-profile:
+    schema: ${MYSQL_USER_DATABASE:fitnet_user}
+  # KAFKA_ENABLED=true when Kafka is running
+  kafka:
+    enabled: ${KAFKA_ENABLED:false}
+    topic:
+      user-profile-events: ${USER_PROFILE_KAFKA_TOPIC:fitnet.user-profile.events}
+      social-events: ${SOCIAL_KAFKA_TOPIC:fitnet.social.events}
+  redis:
+    leaderboard:
+      zset-prefix: "lb:exercise-post-votes:"
+      post-hash-prefix: "lb:post:"
+  retry:
+    max-attempts: ${RETRY_MAX_ATTEMPTS:3}
+    initial-backoff: ${RETRY_INITIAL_BACKOFF:200ms}
+    max-backoff: ${RETRY_MAX_BACKOFF:5s}
+    web-client-timeout: ${RETRY_WEB_CLIENT_TIMEOUT:25s}
